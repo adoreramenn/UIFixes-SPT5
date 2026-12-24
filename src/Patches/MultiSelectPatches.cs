@@ -789,7 +789,7 @@ public static class MultiSelectPatches
 
             // Reimplementing this in order to control the simulate param. Need to *not* simulate, 
             // then rollback myself in order to test multiple items going in
-            operation = default;
+            operation = new OperationResult();
             __result = false;
 
             HidePreviews();
@@ -1371,7 +1371,7 @@ public static class MultiSelectPatches
                 return true;
             }
 
-            operation = default;
+            operation = new OperationResult();
             __result = false;
 
             HidePreviews();
@@ -1421,7 +1421,7 @@ public static class MultiSelectPatches
                 }
                 else
                 {
-                    operation = default;
+                    operation = new OperationResult();
                     __result = false;
                     break;
                 }

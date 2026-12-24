@@ -111,7 +111,7 @@ public static class ReloadInPlacePatches
         var candidates = new List<GridItemAddress>();
         foreach (Grid grid in InventoryEquipmentExtension.GetPrioritizedGridsForUnloadedObject(context._equipment, true))
         {
-            OperationResult<RemoveResult> removed = default;
+            OperationResult<RemoveResult> removed = new();
             bool temporarilyRemoved = false;
             if (Settings.SwapMags.Value && grid.Contains(foundMagazine))
             {

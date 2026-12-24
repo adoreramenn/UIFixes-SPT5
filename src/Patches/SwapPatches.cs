@@ -417,7 +417,7 @@ public static class SwapPatches
             CalledInAcceptItem = false;
             try
             {
-                OperationResult operationResult = default;
+                OperationResult operationResult = new();
                 bool ctrlPressed = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
                 IEnumerable<DragItemContext> items = itemContext.Item is CollectiveItem collectiveItem
                     ? collectiveItem.Items.Select(item => new DragItemContext(itemContext, item))

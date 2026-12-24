@@ -279,7 +279,8 @@ public static class DropdownPatches
                 return false;
             }
 
-            OperationResult removeOperation = default;
+            // Not default: these are classes in the interop, so default is null instead of an empty result
+            OperationResult removeOperation = new();
             if (slot.ContainedItem != null)
             {
                 removeOperation = ItemManipulator.Remove(slot.ContainedItem, __instance.InventoryController, item == null && simulate);
@@ -291,7 +292,7 @@ public static class DropdownPatches
                 }
             }
 
-            OperationResult<AddResult> addOperation = default;
+            OperationResult<AddResult> addOperation = new();
             if (item != null)
             {
                 addOperation = ItemManipulator.Add(

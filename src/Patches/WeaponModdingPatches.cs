@@ -686,7 +686,7 @@ public static class WeaponModdingPatches
                     return;
                 }
 
-                __result = default;
+                __result = new Option<None>();
             }
             else if (__result.Succeeded && !canModify)
             {
@@ -806,7 +806,7 @@ public static class WeaponModdingPatches
 
             if (successOverride && __result.Error is NotRaidModdableError)
             {
-                __result = default;
+                __result = new OperationResult();
                 return;
             }
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.0.2
+
+- Fixed errors when picking a part for an empty slot in the weapon build editor. Empty operation results were null in IL2CPP.
+- Same fix for multi-select dragging and modding weapons in raid.
+
 ## 7.0.1
 
 - Fixed a crash to desktop when using linked search on an empty slot. The search parameters were boxed with a null IL2CPP class.
