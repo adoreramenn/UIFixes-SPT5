@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <Import Project="Shared.props" />
 
@@ -20,36 +20,37 @@
     <DefaultItemExcludes>$(DefaultItemExcludes);UIFixes.Test\**;UIFixes.Net\**;UIFixes.Server\**;tools\**;refs\**</DefaultItemExcludes>
   </PropertyGroup>
 
-  <ItemGroup>
+  <!-- Fika sync is only compiled in when Fika.Core.dll is available -->
+  <PropertyGroup Condition="Exists('$(FikaPath)/Fika.Core.dll')">
+    <HasFika>true</HasFika>
+    <DefineConstants>$(DefineConstants);FIKA</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(HasFika)' != 'true'">
+    <Compile Remove="src\Fika\**" />
+  </ItemGroup>
+
+  <!-- Default: packages from the SP-Tushonka feed -->
+  <ItemGroup Condition="'$(UseLocalSpt)' != 'true'">
     <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.*" IncludeAssets="compile" PrivateAssets="all" />
     <PackageReference Include="EscapeFromTushonka.GameLibs" Version="1.3.5.1-*" PrivateAssets="all" />
     <PackageReference Include="SPTushonka.Modules" Version="5.0.0-pre.*" IncludeAssets="compile" PrivateAssets="all" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" ExcludeAssets="compile;runtime" />
+  </ItemGroup>
+
+  <!-- -p:UseLocalSpt=true: reference the DLLs of an SPT 5.0 install that has been launched once -->
+  <ItemGroup Condition="'$(UseLocalSpt)' == 'true'">
+    <Reference Include="$(SPTPath)/BepInEx/core/BepInEx.*.dll;$(SPTPath)/BepInEx/core/0Harmony.dll;$(SPTPath)/BepInEx/core/Il2CppInterop.Common.dll;$(SPTPath)/BepInEx/core/Il2CppInterop.Runtime.dll;$(SPTPath)/BepInEx/core/SemanticVersioning.dll" Private="false" />
+    <Reference Include="$(SPTPath)/BepInEx/interop/*.dll" Exclude="$(SPTPath)/BepInEx/interop/__Generated.dll" Private="false" />
+    <Reference Include="$(SPTPath)/BepInEx/plugins/sptushonka/SPTushonka.*.dll" Private="false" />
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="Newtonsoft.Json">
-      <HintPath>$(SPTPath)\BepInEx\interop\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="$(SPTPath)/BepInEx/plugins/sptushonka/ConfigurationManager/*.dll" Private="false" />
+    <Reference Include="Fika.Core" Condition="'$(HasFika)' == 'true'">
+      <HintPath>$(FikaPath)/Fika.Core.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <Reference Include="ConfigurationManager">
-      <HintPath>$(SPTPath)\BepInEx\plugins\sptushonka\ConfigurationManager\ConfigurationManager.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Fika.Core" Condition="Exists('$(FikaPath)\Fika.Core.dll')">
-      <HintPath>$(FikaPath)\Fika.Core.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
+    <ProjectReference Include="UIFixes.Net\UIFixes.Net.csproj" Condition="'$(HasFika)' == 'true'" />
   </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="UIFixes.Net\UIFixes.Net.csproj" />
-  </ItemGroup>
-
-  <Target Name="PostBuildRelease" AfterTargets="PostBuildEvent"
-    Condition="'$(Configuration)'=='Release'">
-    <Exec
-      Command='7z a -tzip dist\$(TargetName.Replace(".", "-"))-$(Version).zip $(SolutionDir)dist\BepInEx $(SolutionDir)dist\SPT_Runtime' />
-  </Target>
 
 </Project>

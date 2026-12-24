@@ -117,13 +117,28 @@ public static class RevolverPatches
                     : __instance.LoadMagazine(ammo, magazine, 1, ignoreRestrictions).AsManaged();
             }
 
-            __result = task.ContinueWith(t =>
-            {
-                InPatch = false;
-                return SuccessfulResult.New;
-            }).ToIl2CppTask();
+            __result = FinishLoading(task).ToIl2CppTask();
 
             return false;
+        }
+
+        // Awaiting resumes on the main thread. ContinueWith would build the IL2CPP result on a thread pool thread
+        private static async Task<IResult> FinishLoading(Task task)
+        {
+            try
+            {
+                await task;
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex);
+            }
+            finally
+            {
+                InPatch = false;
+            }
+
+            return SuccessfulResult.New;
         }
 
         private class CylinderLoadTaskSerializer : TaskSerializerBase

@@ -40,8 +40,19 @@ UI Fixes 7.0.0 is the SPT 5.0 port of the 6.0.5 client/server mod. It targets EF
 - Hard client dependencies: `com.sptushonka.core`, `com.bepis.bepinex.configurationmanager`
 - Local install path belongs in `Shared.props.user`. Optional Fika compile still looks for `refs/Fika.Core.dll`.
 
+### Fixes on top of pull request 197
+
+- Multi-select: a target cell past the right or bottom edge of a grid no longer wraps around to the opposite edge.
+- Multi-select: each move now waits for the previous transaction to finish. Before, a transaction still in flight was treated as not started.
+- Revolver and multi-barrel loading build their IL2CPP result on the main thread instead of a thread pool thread.
+- Multi-select patch state is reset on the main thread, and also after a cancelled or failed move.
+- Fika settings sync is optional at compile time (`FIKA` is defined when `Fika.Core.dll` is found).
+- `-p:UseLocalSpt=true -p:SPTPath=<SPT folder>` builds against an SPT 5.0 install instead of the NuGet feed.
+
 ### Known limits
 
+- Folding or unfolding a weapon no longer shifts it to make room. The 5.0 rewrite only simulates the move.
+
 - SPT 5.0 IL2CPP cannot apply Harmony transpilers. Any future change that needs IL rewriting has to be done with prefix/postfix/finalizer patches or a different hook.
-- One stash placement edge case can still choose the wrong neighboring cell.
+- The stash placement edge case reported in the pull request should be covered by the grid edge fix above, but this is not confirmed in game.
 - A few vanilla methods still share native bodies with unrelated methods. Those patches stay on the method that owns the body, or they guard the postfix.

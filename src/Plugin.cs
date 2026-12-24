@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using BepInEx;
 using BepInEx.Logging;
@@ -36,7 +36,11 @@ public class Plugin : BasePlugin
 
         if (FikaPresent())
         {
-            Fika.Sync.Init();
+#if FIKA
+            EnableGroup("FikaSync", InitFikaSync);
+#else
+            Logger.LogWarning("This build of UI Fixes was compiled without Fika settings sync");
+#endif
         }
 
         EnableGroup("NetworkTransactionWatcher", NetworkTransactionWatcher.Enable);
@@ -139,6 +143,15 @@ public class Plugin : BasePlugin
             Logger.LogError($"UI Fixes loaded with {_enableFailures} patch group failure(s)");
         }
     }
+
+#if FIKA
+    // Kept out of line so Fika types are only resolved when Fika is installed
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private static void InitFikaSync()
+    {
+        Fika.Sync.Init();
+    }
+#endif
 
     private int _enableFailures;
 

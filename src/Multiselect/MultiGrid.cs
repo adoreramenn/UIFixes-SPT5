@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using EFT.InventoryLogic;
@@ -27,9 +27,9 @@ public static class MultiGrid
     {
         if (!IsMultiGrid(originGrid.ParentItem))
         {
-            // Clamp to the actual grid
-            multigridLocation.x = Math.Max(0, Math.Min(originGrid.GridWidth, multigridLocation.x));
-            multigridLocation.y = Math.Max(0, Math.Min(originGrid.GridHeight, multigridLocation.y));
+            // Clamp to the last valid cell. An index equal to the size wraps around to the opposite edge in the spot search
+            multigridLocation.x = Math.Max(0, Math.Min(originGrid.GridWidth - 1, multigridLocation.x));
+            multigridLocation.y = Math.Max(0, Math.Min(originGrid.GridHeight - 1, multigridLocation.y));
 
             return new Grid.ProtectedGridItemAddress(originGrid, multigridLocation);
         }

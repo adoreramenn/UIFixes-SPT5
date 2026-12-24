@@ -94,7 +94,10 @@ public class NetworkTransactionWatcher : IDisposable
         var pending = new List<NetworkTransactionWatcher>();
         while (Watchers.Count > 0 && !Watchers.Peek().Started())
         {
-            pending.Add(Watchers.Pop());
+            // Mark as started now, so callers wait for the transaction instead of moving on while it is in flight
+            var watcher = Watchers.Pop();
+            watcher._started = true;
+            pending.Add(watcher);
         }
 
         if (pending.Count == 0)
@@ -109,11 +112,16 @@ public class NetworkTransactionWatcher : IDisposable
                 await task.AsManaged();
             }
         }
+        catch (Exception ex)
+        {
+            // async void: anything that escapes here would take the game down
+            Plugin.Instance.Logger.LogError(ex);
+        }
         finally
         {
-            foreach (var watcher in pending)
+            foreach (var pendingWatcher in pending)
             {
-                watcher.CompleteFromTask();
+                pendingWatcher.CompleteFromTask();
             }
         }
     }

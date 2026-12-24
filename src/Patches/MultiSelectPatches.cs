@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -1043,7 +1043,7 @@ public static class MultiSelectPatches
             // Setting the fallback after initializing means it only applies after the first item is already moved
             GridViewPickTargetPatch.FallbackResult = __instance.Grid.ParentItem;
 
-            __result.AsManaged().ContinueWith(_ =>
+            ResetWhenDone(__result.AsManaged(), () =>
             {
                 InPatch = false;
                 FindOrigin = null;
@@ -1275,7 +1275,7 @@ public static class MultiSelectPatches
                     }
                 }).ToIl2CppTask();
 
-            __result.AsManaged().ContinueWith(_ => { InPatch = false; });
+            ResetWhenDone(__result.AsManaged(), () => InPatch = false);
 
             return false;
         }
@@ -1813,6 +1813,27 @@ public static class MultiSelectPatches
         }
 
         Previews.Clear();
+    }
+
+    // Reset patch state on the main thread, so it can't race with the next drag. Runs on cancellation too
+    private static async void ResetWhenDone(Task task, Action reset)
+    {
+        try
+        {
+            await task;
+        }
+        catch (OperationCanceledException)
+        {
+            // The grid was closed mid-move
+        }
+        catch (Exception ex)
+        {
+            Plugin.Instance.Logger.LogError(ex);
+        }
+        finally
+        {
+            reset();
+        }
     }
 
     private static GridItemAddress GetTargetGridAddress(
