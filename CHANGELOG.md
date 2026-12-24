@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.0.1
+
+- Fixed a crash to desktop when using linked search on an empty slot. The search parameters were boxed with a null IL2CPP class.
+
 ## 7.0.0 - SPT 5.0
 
 UI Fixes 7.0.0 is the SPT 5.0 port of the 6.0.5 client/server mod. It targets EFT 1.3.5.1, Unity 6 IL2CPP, BepInEx 6, and .NET 10.

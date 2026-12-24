@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -157,19 +157,11 @@ public static class FleaSlotSearchPatches
             return parameters;
         }
 
-        private static unsafe Il2CppSystem.Object Box(int value)
-        {
-            int local = value;
-            System.IntPtr boxed = Il2CppInterop.Runtime.IL2CPP.il2cpp_value_box(Il2CppInterop.Runtime.Il2CppClassPointerStore<Il2CppSystem.Int32>.NativeClassPtr, (System.IntPtr)(&local));
-            return new Il2CppSystem.Object(boxed);
-        }
+        // The class pointer for primitives is registered under the .NET type (int), not the Il2CppSystem one.
+        // Looking up Il2CppSystem.Int32 gives a null class, and boxing with that crashes the game.
+        private static Il2CppSystem.Object Box(int value) => Il2CppInterop.Runtime.IL2CPP.BoxValue(value);
 
-        private static unsafe Il2CppSystem.Object Box(bool value)
-        {
-            bool local = value;
-            System.IntPtr boxed = Il2CppInterop.Runtime.IL2CPP.il2cpp_value_box(Il2CppInterop.Runtime.Il2CppClassPointerStore<Il2CppSystem.Boolean>.NativeClassPtr, (System.IntPtr)(&local));
-            return new Il2CppSystem.Object(boxed);
-        }
+        private static Il2CppSystem.Object Box(bool value) => Il2CppInterop.Runtime.IL2CPP.BoxValue(value);
     }
 
     // In normal flows, displaying my offers will clear filters
