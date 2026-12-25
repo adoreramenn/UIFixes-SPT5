@@ -1,48 +1,46 @@
 # ui fixes, but for SPT 5.0
-# DISCLAIMER: i did NOT make this mod, this is a vibecoded slop port of it
-the actual mod is by [Tyfon](https://github.com/tyfon7/UIFixes), who knows what they're doing. the first 5.0 port was by mattpsvreis, and this one is built on top of that.
 
-***if this port is broken, do NOT go bother either of them about it. that's on me***
+ui fixes is a must-have for me personally. tarkov is aids without multi-select. that's the **why?** out of the way.
 
-# why?
-ui fixes is a must-have for me personally. tarkov is aids without multi-select.
+## who actually made this
+1. **[Tyfon](https://github.com/tyfon7/UIFixes)** made the mod, and knows what they're doing.
+2. **mattpsvreis** made the [first 5.0 port](https://github.com/tyfon7/UIFixes/pull/197).
+3. **i** had an AI fix what was still broken. it's vibecoded slop from here on down.
 
-## Features
-way too many to list, so here are the good ones:
-- select a bunch of items at once and move them all together
-- swap two items by dragging one onto the other
-- a back button on the flea market
-- linked search from an empty slot, so you only see parts that fit it
-- keybinds for most of the right click menu
-- reloading swaps mags in place instead of throwing yours on the floor
+***if something's broken, that's on number 3. do NOT go bother the other two***
 
-the full list is in [Tyfon's readme](https://github.com/tyfon7/UIFixes#readme).
+## which version do i want
 
-## Requirements
-- SPT 5.0. for 4.x, use the [original](https://github.com/tyfon7/UIFixes)
+| version | |
+|---|---|
+| **7.0.2** | this one |
+| 7.0.1 | throws errors when you pick parts for an empty slot in the weapon build editor |
+| 7.0.0 | crashes the whole game if you do a linked search on an empty slot |
 
-## Getting started
-1. grab the newest `Tyfon-UIFixes` zip from releases.
-2. extract it into your SPT folder.
-3. restart the server and the game.
+get the `Tyfon-UIFixes` zip from releases, extract it into your SPT folder, restart the server and the game. settings are under F12.
 
-settings are under F12.
+on SPT 4.x? wrong repo, use [the original](https://github.com/tyfon7/UIFixes).
 
-## Known issues
-* 7.0.0 crashes the whole game if you do a linked search on an empty slot. just use a newer one
-* 7.0.1 throws errors when you pick parts for an empty slot in the weapon build editor. fixed in 7.0.2
-* if something doesn't work, it might be the port and not the mod. see the disclaimer
+more details in [CHANGELOG.md](CHANGELOG.md).
 
-what changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+## the good stuff
+there's way too much to list, so read [Tyfon's readme](https://github.com/tyfon7/UIFixes#readme) for all of it. the ones i'd riot over:
+- **multi-select.** grab a bunch of items and move them all together
+- **swapping.** drag one item onto another and they trade places
+- **a back button on the flea.** how is this not in the game
+- **linked search from an empty slot**, so you only see parts that fit
+- **keybinds** for most of the right click menu
+- **reloading in place**, instead of throwing your mag on the floor
 
-## Building it yourself
-this repo only has the files i changed. the first command downloads the rest from Tyfon's repo, at mattpsvreis's port ([pull request 197](https://github.com/tyfon7/UIFixes/pull/197)). you need git and the .NET 10 SDK.
+## where's the rest of the code?
+not here. this repo only has the files i changed, and the first command gets the rest from Tyfon's repo. you need git and the .NET 10 SDK.
 
-1. `dotnet msbuild get-original.proj`
-2. `dotnet build UIFixes.csproj -c Release -p:UseLocalSpt=true -p:SPTPath=<your SPT folder>`
-3. `dotnet build UIFixes.Server/UIFixes.Server.csproj -c Release -p:UseLocalSpt=true -p:SPTPath=<your SPT folder>`
+```
+dotnet msbuild get-original.proj
+dotnet build UIFixes.csproj -c Release -p:UseLocalSpt=true -p:SPTPath=<your SPT folder>
+dotnet build UIFixes.Server/UIFixes.Server.csproj -c Release -p:UseLocalSpt=true -p:SPTPath=<your SPT folder>
+```
 
 heads up: building also copies the mod straight into that SPT folder.
 
-## License
 MIT, copyright Tyfon, same as the original. see [LICENSE](LICENSE).
