@@ -4,7 +4,7 @@ the actual mod is by [Tyfon](https://github.com/tyfon7/UIFixes), who knows what 
 
 ***if this port is broken, do NOT go bother either of them about it. that's on me***
 
-# Why the fuck did you make this?
+# why?
 ui fixes is a must-have for me personally. tarkov is aids without multi-select.
 
 ## Features
