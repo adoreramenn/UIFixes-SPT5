@@ -1,6 +1,6 @@
 # ui fixes, but for SPT 5.0
 
-ui fixes is a must-have for me personally. toushonka is aids without multi-select. that's the **why?** out of the way.
+ui fixes is a must-have for me personally. tushonka is aids without multi-select. that's the **why?** out of the way.
 
 ## who actually made this
 1. **[Tyfon](https://github.com/tyfon7/UIFixes)** made the mod, and knows what they're doing.
