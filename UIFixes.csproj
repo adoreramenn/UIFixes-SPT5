@@ -17,8 +17,18 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <DefaultItemExcludes>$(DefaultItemExcludes);UIFixes.Test\**;UIFixes.Net\**;UIFixes.Server\**;tools\**;refs\**</DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);original\**;UIFixes.Server\**;tools\**;refs\**</DefaultItemExcludes>
   </PropertyGroup>
+
+  <!-- Files that aren't in this repo come from the original, see get-original.proj -->
+  <Target Name="CheckOriginal" BeforeTargets="CollectPackageReferences;CoreCompile" Condition="!Exists('original')">
+    <Error Text="Run this first: dotnet msbuild get-original.proj" />
+  </Target>
+  <ItemGroup>
+    <Changed Include="src/**/*.cs" Exclude="bin/**;obj/**;original/**;UIFixes.Server/**" />
+    <Compile Include="original/src/**/*.cs" Exclude="@(Changed->'original/%(Identity)')" />
+    <Compile Include="original/GlobalSuppressions.cs" />
+  </ItemGroup>
 
   <!-- Fika sync is only compiled in when Fika.Core.dll is available -->
   <PropertyGroup Condition="Exists('$(FikaPath)/Fika.Core.dll')">
@@ -27,7 +37,7 @@
   </PropertyGroup>
 
   <ItemGroup Condition="'$(HasFika)' != 'true'">
-    <Compile Remove="src\Fika\**" />
+    <Compile Remove="src\Fika\**;original\src\Fika\**" />
   </ItemGroup>
 
   <!-- Default: packages from the SP-Tushonka feed -->
@@ -50,7 +60,7 @@
       <HintPath>$(FikaPath)/Fika.Core.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <ProjectReference Include="UIFixes.Net\UIFixes.Net.csproj" Condition="'$(HasFika)' == 'true'" />
+    <ProjectReference Include="original\UIFixes.Net\UIFixes.Net.csproj" Condition="'$(HasFika)' == 'true'" />
   </ItemGroup>
 
 </Project>

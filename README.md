@@ -16,7 +16,7 @@ way too many to list, so here are the good ones:
 - keybinds for most of the right click menu
 - reloading swaps mags in place instead of throwing yours on the floor
 
-the full list is in [the original readme](README-ORIGINAL.md).
+the full list is in [Tyfon's readme](https://github.com/tyfon7/UIFixes#readme).
 
 ## Requirements
 - SPT 5.0. for 4.x, use the [original](https://github.com/tyfon7/UIFixes)
@@ -35,5 +35,14 @@ settings are under F12.
 
 what changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
+## Building it yourself
+this repo only has the files i changed. the first command downloads the rest from Tyfon's repo, at mattpsvreis's port ([pull request 197](https://github.com/tyfon7/UIFixes/pull/197)). you need git and the .NET 10 SDK.
+
+1. `dotnet msbuild get-original.proj`
+2. `dotnet build UIFixes.csproj -c Release -p:UseLocalSpt=true -p:SPTPath=<your SPT folder>`
+3. `dotnet build UIFixes.Server/UIFixes.Server.csproj -c Release -p:UseLocalSpt=true -p:SPTPath=<your SPT folder>`
+
+heads up: building also copies the mod straight into that SPT folder.
+
 ## License
-MIT, same as the original. see [LICENSE](LICENSE).
+MIT, copyright Tyfon, same as the original. see [LICENSE](LICENSE).

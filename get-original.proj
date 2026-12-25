@@ -1,0 +1,20 @@
+<!-- Downloads the original source, which isn't kept in this repo. Run once: dotnet msbuild get-original.proj -->
+<Project DefaultTargets="Get">
+  <!-- Tyfon's repo, at mattpsvreis's SPT 5.0 port (pull request 197) -->
+  <PropertyGroup>
+    <Url>https://github.com/tyfon7/UIFixes.git</Url>
+    <Commit>d290d19b0dd3f9d25d1dae0ad066b775bff35972</Commit>
+  </PropertyGroup>
+  <Target Name="Get">
+    <RemoveDir Directories="$(MSBuildThisFileDirectory)original" />
+    <Exec Command="git init -q original" WorkingDirectory="$(MSBuildThisFileDirectory)" />
+    <Exec Command="git -C original remote add origin $(Url)" WorkingDirectory="$(MSBuildThisFileDirectory)" />
+    <Exec Command="git -C original config remote.origin.promisor true" WorkingDirectory="$(MSBuildThisFileDirectory)" />
+    <Exec Command="git -C original config remote.origin.partialclonefilter blob:none" WorkingDirectory="$(MSBuildThisFileDirectory)" />
+    <Exec Command="git -C original fetch -q --depth 1 --filter=blob:none origin $(Commit)" WorkingDirectory="$(MSBuildThisFileDirectory)" />
+    <Exec Command="git -C original -c advice.detachedHead=false checkout -q $(Commit)" WorkingDirectory="$(MSBuildThisFileDirectory)" />
+    <!-- NuGet only looks next to the project -->
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)original/NuGet.Config" DestinationFolder="$(MSBuildThisFileDirectory)" />
+    <Message Importance="high" Text="Got the original source" />
+  </Target>
+</Project>

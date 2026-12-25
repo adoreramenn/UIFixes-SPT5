@@ -23,4 +23,13 @@
     <PackageReference Include="SPTushonka.Server.Core" Version="5.0.0-pre.*" />
   </ItemGroup>
 
+  <!-- Files that aren't in this repo come from the original, see get-original.proj -->
+  <Target Name="CheckOriginal" BeforeTargets="CollectPackageReferences;CoreCompile" Condition="!Exists('../original/UIFixes.Server')">
+    <Error Text="Run this first: dotnet msbuild get-original.proj" />
+  </Target>
+  <ItemGroup>
+    <Changed Include="**/*.cs" Exclude="bin/**;obj/**;original/**;UIFixes.Server/**" />
+    <Compile Include="../original/UIFixes.Server/**/*.cs" Exclude="@(Changed->'../original/UIFixes.Server/%(Identity)');../original/UIFixes.Server/bin/**;../original/UIFixes.Server/obj/**" />
+  </ItemGroup>
+
 </Project>
