@@ -43,4 +43,4 @@ dotnet build UIFixes.Server/UIFixes.Server.csproj -c Release -p:UseLocalSpt=true
 
 heads up: building also copies the mod straight into that SPT folder.
 
-MIT, copyright Tyfon, same as the original. see [LICENSE](LICENSE).
+the original is MIT, copyright Tyfon, see [LICENSE](LICENSE). my changes are [GPL-3.0](COPYING), copyright (C) 2026 adoreramenn. want it without the GPL? use Tyfon's.
